@@ -1,0 +1,11 @@
+check_name,row_count,pct_of_rows
+Qty mismatch (PO != good + damage + didnt_come),0,0.0
+Over-delivery (qty_rcvd > qty_po),0,0.0
+Damage mismatch (qty_damage != total_items_damage),0,0.0
+Negative duration anomaly,0,0.0
+Missing truck arrived timestamp,0,0.0
+Negative PO lead time (po_lead_time_days < 0),26,1.22
+GRN before finished unloading (PO),57,2.68
+ASN close before truck arrived (PO),1,0.05
+Unloading duration > 24h (PO),35,1.64
+Unloading duration > 24h (Trip),9,0.76
