@@ -33,17 +33,23 @@ Full column definitions, types, keys, and formulas are in [DATA_DICTIONARY.md](D
 ```text
 .
 ├── data/
-│   ├── inbound_clean_po.csv          # Cleaned PO-level export (2,130 rows; named "inbound_clean_po (1).csv" in Drive)
-│   ├── inbound_clean_trip_v2.csv     # Aggregated trip-level export (1,181 rows)
-│   └── inbound_dq_summary_v2.csv     # Pre-load DQ check counts (10 rows)
+│   ├── inbound_clean_po.csv        # Cleaned PO-level export (2,130 rows; named "inbound_clean_po (1).csv" in Drive)
+│   ├── inbound_clean_trip_v2.csv   # Aggregated trip-level export (1,181 rows)
+│   └── inbound_dq_summary_v2.csv   # Pre-load DQ check counts (10 rows)
 ├── docs/
-│   └── erd_star_schema.png           # Star schema ERD
+│   └── erd_star_schema.png         # Star schema ERD
+├── etl/
+│   ├── 01_clean_inbound.py         # Cleans raw inbound logs into CSV exports
+│   └── 02_load_staging.py          # Loads cleaned CSVs into MariaDB staging tables
 ├── sql/
-│   ├── 02_schema_star.sql            # DDL for dims/facts/indexes + ETL from stg_* tables
-│   ├── 03_kpi_views_and_queries.sql  # 6 KPI/audit views + verification queries Q1–Q8
-│   └── hasil_kpi_sql.txt             # Saved MariaDB CLI output from running Q1–Q8
+│   ├── 02_schema_star.sql          # DDL for dims/facts/indexes + ETL from stg_* tables
+│   ├── 03_kpi_views_and_queries.sql # 6 KPI/audit views + verification queries Q1–Q8
+│   └── hasil_kpi_sql.txt           # Saved MariaDB CLI output from running Q1–Q8
+├── .env.example                    # Environment variable template for DB credentials
+├── .gitignore
 ├── DATA_DICTIONARY.md
-└── README.md
+├── README.md
+└── requirements.txt                # Python dependencies for ETL scripts
 ```
 
 ## Key Numbers (Verified via Q1–Q8)
