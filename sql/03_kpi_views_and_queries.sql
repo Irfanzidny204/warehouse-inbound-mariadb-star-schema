@@ -166,7 +166,7 @@ SELECT 'Qty mismatch (PO != good + damage + didnt_come)',
 FROM fact_inbound_po;
 
 -- =========================================================
--- EKSEKUSI LAPORAN KPI (Q1 - Q7)
+-- EKSEKUSI LAPORAN KPI (Q1 - Q8)
 -- =========================================================
 SELECT '=== Q1: Rekonsiliasi Tabel Fakta PO vs Trip ===' AS bagian;
 SELECT
